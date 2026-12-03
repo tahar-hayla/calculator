@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Tools</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #172554;
+}
+
+header {
+  background: linear-gradient(135deg,#172554,#2563eb);
+  color: white;
+  padding: 28px 20px;
+  border-radius: 0 0 25px 25px;
+}
+
+header h1 {
+  margin: 0 0 10px;
+  font-size: 28px;
+}
+
+header p {
+  color: #dbeafe;
+  margin: 0;
+}
+
+.container {
+  padding: 20px;
+}
+
+.section-title {
+  font-size: 19px;
+  margin: 10px 0 15px;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 14px;
+}
+
+.tool {
+  background: white;
+  padding: 22px 10px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 3px 12px #0000000c;
+  cursor: pointer;
+}
+
+.tool:active {
+  transform: scale(.97);
+}
+
+.tool .icon {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.tool h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.tool p {
+  color: #64748b;
+  font-size: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #94a3b8;
+}
+
+/* Calculator page */
+
+#calculatorPage {
+  display: none;
+  min-height: 100vh;
+  padding: 20px;
+  background: #f1f5f9;
+}
+
+.back {
+  background: #172554;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.calc-title {
+  text-align: center;
+  margin: 25px 0;
+}
+
+.calculator {
+  max-width: 400px;
+  margin: auto;
+  background: #172554;
+  padding: 18px;
+  border-radius: 22px;
+  box-shadow: 0 8px 25px #17255430;
+}
+
+#screen {
+  width: 100%;
+  height: 75px;
+  border: none;
+  outline: none;
+  border-radius: 12px;
+  background: #e2e8f0;
+  color: #172554;
+  font-size: 30px;
+  text-align: left;
+  padding: 12px;
+  margin-bottom: 15px;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 9px;
+}
+
+.keys button {
+  height: 65px;
+  border: none;
+  border-radius: 13px;
+  background: #e2e8f0;
+  color: #172554;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.keys button:active {
+  background: #93c5fd;
+}
+
+.keys .operator {
+  background: #60a5fa;
+  color: white;
+}
+
+.keys .clear {
+  background: #ef4444;
+  color: white;
+}
+
+.keys .equal {
+  background: #16a34a;
+  color: white;
+}
+</style>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#172554">
+
+</head>
+
+<body>
+
+<header id="mainHeader">
+  <h1>t.m.yacine ⚡</h1>
+  <p>قدرو مجهودنا وشكرا لتحميل تطبيقنا</p>
+</header>
+
+<div class="container" id="homePage">
+
+  <h2 class="section-title">في اكتمال صناعة التطبيق ترقبو وانتضرو تحديثات</h2>
+
+  <div class="tools">
+
+    <div class="tool" onclick="openTool('calculator')">
+      <div class="icon">🧮</div>
+      <h3>الحاسبة</h3>
+      <p>عمليات حسابية</p>
+    </div>
+
+  </div>
+</div>
+
+<footer id="mainFooter">
+  t.m.yacine © 2026
+  <br>
+  صنع بكل حب ❤️
+  ترقبو الجديد 
+</footer>
+
+<!-- Calculator -->
+
+<div id="calculatorPage">
+
+  <button class="back" onclick="goHome()">
+    ← رجوع
+  </button>
+
+  <h2 class="calc-title">🧮حاسبة فوج الاعلام الالي</h2>
+
+  <div class="calculator">
+
+    <input id="screen" value="0" readonly>
+
+    <div class="keys">
+
+      <button class="clear" onclick="press('C')">C</button>
+      <button onclick="press('back')">⌫</button>
+      <button class="operator" onclick="press('/')">÷</button>
+      <button class="operator" onclick="press('*')">×</button>
+
+      <button onclick="press('7')">7</button>
+      <button onclick="press('8')">8</button>
+      <button onclick="press('9')">9</button>
+      <button class="operator" onclick="press('-')">−</button>
+
+      <button onclick="press('4')">4</button>
+      <button onclick="press('5')">5</button>
+      <button onclick="press('6')">6</button>
+      <button class="operator" onclick="press('+')">+</button>
+
+      <button onclick="press('1')">1</button>
+      <button onclick="press('2')">2</button>
+      <button onclick="press('3')">3</button>
+      <button class="equal" onclick="press('=')">=</button>
+
+      <button onclick="press('0')" style="grid-column:span 2">0</button>
+      <button onclick="press('.')">.</button>
+      <button onclick="press('00')">00</button>
+
+    </div>
+  </div>
+</div>
+
+<script>
+
+function openTool(tool) {
+
+  if(tool === "calculator") {
+
+    document.getElementById("homePage").style.display = "none";
+    document.getElementById("mainHeader").style.display = "none";
+    document.getElementById("mainFooter").style.display = "none";
+
+    document.getElementById("calculatorPage").style.display = "block";
+
+  } else {
+
+    alert("قريباً سنضيف هذه الأداة ❤️");
+
+  }
+
+}
+
+function goHome() {
+
+  document.getElementById("homePage").style.display = "block";
+  document.getElementById("mainHeader").style.display = "block";
+  document.getElementById("mainFooter").style.display = "block";
+
+  document.getElementById("calculatorPage").style.display = "none";
+
+}
+
+let screen = document.getElementById("screen");
+
+function press(x) {
+
+  if(x === "C") {
+
+    screen.value = "0";
+
+  } else if(x === "back") {
+
+    screen.value = screen.value.slice(0,-1) || "0";
+
+  } else if(x === "=") {
+
+    try {
+
+      if(!/^[0-9+\-*/. ]+$/.test(screen.value)) throw Error();
+
+      let result = Function('"use strict";return (' + screen.value + ')')();
+
+      screen.value = Number.isFinite(result) ? String(result) : "خطأ";
+
+    } catch {
+
+      screen.value = "خطأ";
+
+    }
+
+  } else {
+
+    if(screen.value === "0" || screen.value === "خطأ") {
+      screen.value = "";
+    }
+
+    screen.value += x;
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
